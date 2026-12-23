@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #ffffff;
+  background: radial-gradient(circle at center, #262004 0%, #090909 55%, #000000 100%);
+  user-select: none;
+}
+
+.hud {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  padding: 10px 22px;
+  border-radius: 999px;
+}
+
+.score-label {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #facc15;
+  letter-spacing: 0.3px;
+}
+
+.sky {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.star {
+  position: absolute;
+  top: -60px;
+  font-size: 3.4rem; /* bigger star (was 2rem) */
+  padding: 12px; /* extra forgiving click area */
+  line-height: 1;
+  color: #facc15;
+  text-shadow: 0 0 14px rgba(250, 204, 21, 0.9);
+  cursor: pointer;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.star:hover {
+  transform: scale(1.25);
+}
+
+.star.caught {
+  transform: scale(1.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(calc(100vh + 80px)) rotate(180deg);
+  }
+}
+
+.win-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%) scale(0.92);
+  width: min(400px, 90vw);
+  padding: 32px 28px;
+  text-align: center;
+  background: rgba(12, 11, 5, 0.94);
+  border: 2px solid #facc15;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 20;
+}
+
+.win-card.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.win-card h1 {
+  font-size: 1.7rem;
+  color: #facc15;
+  margin-bottom: 12px;
+}
+
+.win-card p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 24px;
+}
+
+.win-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+button,
+.btn-link {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 2px solid #facc15;
+  background: #000000;
+  color: #facc15;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover,
+.btn-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}

@@ -1,0 +1,56 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #d1fae5;
+  /* Pure black edges with just the faintest hint of dark green in the center */
+  background: radial-gradient(circle at center, #03150b 0%, #000000 60%);
+  background-color: #000000;
+}
+
+.loader-container {
+  width: 90%;
+  max-width: 460px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+  color: #86efac;
+  letter-spacing: 0.4px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 20px;
+  background-color: #051f10;
+  border: 1px solid #14532d;
+  border-radius: 999px;
+  overflow: hidden;
+  padding: 3px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.55);
+}
+
+.percent {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: #4ade80;
+  font-variant-numeric: tabular-nums;
+}

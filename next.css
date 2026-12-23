@@ -1,0 +1,65 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #ffffff;
+  /* Black outer edges fading into a warm yellow strictly in the middle */
+  background: radial-gradient(circle at center, #facc15 0%, #715a00 22%, #000000 55%);
+  background-color: #000000;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  letter-spacing: 0.5px;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+}
+
+button {
+  padding: 0.75rem 2.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.btn-yes {
+  background-color: #000000;
+  color: #facc15;
+  border: 2px solid #facc15;
+ 
+}
+
+.btn-no {
+  background-color: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  position: relative;
+  transition: transform 0.15s ease-out;
+}
